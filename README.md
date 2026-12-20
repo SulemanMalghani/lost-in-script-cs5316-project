@@ -1,6 +1,6 @@
 # Lost in Script: Do LLMs Hallucinate More About Pakistan in Urdu and Roman Urdu?
 
-Final project for CS 5316 NLP Theory and Applications, LUMS, Fall 2026 (Group 27).
+Final project for CS 5316 NLP Theory and Applications, LUMS, Fall 2026 (Group 26).
 
 Suleman Haider Malghani (28100327), Shayan Ahmad Iftikhar (28100260), Muhammad Rayhan Hassan Zaidi (28100259)
 
@@ -53,7 +53,7 @@ The full results table is in the report.
 05_Big_Models.ipynb              Qwen 2.5 7B and 14B in 4-bit (direct and English passages)
 ```
 
-The data files are not in this repo. They are in our course submission Drive folder (`Group27_NLP-Project_Fall26`):
+The data files are not in this repo. They are in our course submission Drive folder (`Group26_NLP-Project_Fall26`):
 
 - `final_dataset.xlsx`: the benchmark (174 questions)
 - `templates.xlsx`: the 10 question templates in three forms
