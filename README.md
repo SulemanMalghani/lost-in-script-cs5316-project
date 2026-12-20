@@ -41,30 +41,28 @@ What we found:
 - Self-translate does not help. The models often garble Pakistani names while translating.
 - Wikipedia passages help most, but non-English questions stay 15 to 27 points behind English even with identical passages.
 
-The full table is in `results/pak_final_table.csv` and in the report.
+The full results table is in the report.
 
-## Folder layout
+## Files in this repo
 
 ```
-Group27_ImplementedCode/
-  notebooks/
-    01_PopQA_Baseline.ipynb          PopQA reproduction (Qwen and Llama, with and without retrieval)
-    02_Build_Pakistani_Dataset.ipynb Wikidata queries, templates, page views, question files
-    03_Urdu_RomanUrdu_Test.ipynb     Direct and self-translate on the Pakistani questions
-    04_Final_Experiments.ipynb       Retrieval settings, Llama, Gemini, final table and chart
-    05_Big_Models.ipynb              Qwen 2.5 7B and 14B in 4-bit (direct and English passages)
-  data/
-    final_dataset.xlsx               The benchmark (174 questions)
-    templates.xlsx                   The 10 question templates in three forms
-    candidates_reviewed.xlsx         239 Wikidata candidates, with what we kept and dropped
-    manual_questions.xlsx            30 entities collected and checked by hand
-  results/                           CSV files and charts produced by the notebooks
-  report_tools/                      Script that turns the results table into LaTeX tables
+01_PopQA_Baseline.ipynb          PopQA reproduction (Qwen and Llama, with and without retrieval)
+02_Build_Pakistani_Dataset.ipynb Wikidata queries, templates, page views, question files
+03_Urdu_RomanUrdu_Test.ipynb     Direct and self-translate on the Pakistani questions
+04_Final_Experiments.ipynb       Retrieval settings, Llama, Gemini, final table and chart
+05_Big_Models.ipynb              Qwen 2.5 7B and 14B in 4-bit (direct and English passages)
 ```
+
+The data files are not in this repo. They are in our course submission Drive folder (`Group27_NLP-Project_Fall26`):
+
+- `final_dataset.xlsx`: the benchmark (174 questions)
+- `templates.xlsx`: the 10 question templates in three forms
+- `candidates_reviewed.xlsx`: 239 Wikidata candidates, with what we kept and dropped
+- `manual_questions.xlsx`: 30 entities collected and checked by hand
 
 ## The benchmark
 
-`data/final_dataset.xlsx` has one row per question. Main columns:
+`final_dataset.xlsx` has one row per question. Main columns:
 
 - `entity_en`, `entity_ur`: the entity's name
 - `relation`: one of ten relations (place of birth, occupation, founder, author, province, capital, sport, education, political party, film director)
@@ -78,7 +76,7 @@ Group27_ImplementedCode/
 Everything runs on Google Colab with a free T4 GPU. Notebook 2 does not need a GPU.
 
 1. Make a folder called `NLP Project` in Google Drive with two sub-folders, `data` and `results`.
-2. Put the files from `data/` into `NLP Project/data`.
+2. Put the four `.xlsx` files from the submission Drive folder into `NLP Project/data`.
 3. In Colab, open **Secrets** (key icon) and add:
    - `HF_TOKEN`: a Hugging Face token. Llama 3.2 needs access approved on its model page.
    - `GEMINI_API_KEY`: a free key from Google AI Studio (only needed if you want to run the optional Gemini part of notebooks 3 and 4).
@@ -99,14 +97,6 @@ Notebook 4 skips any result file that already exists, so it is safe to re-run af
 | rag_ur | the question plus 3 passages from the entity's Urdu Wikipedia page (only for entities that have one) |
 
 Passages are 100-word pieces of the lead section, ranked with BM25 (`rank_bm25`). Answers are scored by checking whether any accepted answer appears in the reply, after lowercasing and normalising Urdu letters.
-
-## Report tables
-
-`report_tools/make_tables.py` reads `pak_final_table.csv` and `pak_translation_names.csv` and writes the LaTeX tables used in the report:
-
-```
-python report_tools/make_tables.py results
-```
 
 ## References
 
